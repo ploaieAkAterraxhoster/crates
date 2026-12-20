@@ -12,6 +12,8 @@ Or locally: `mvn package` (Java 21).
 
 ## Commands (permission crates.admin)
 - `/crates` - menu (left-click: choose a reward with 1 key, right-click: preview). Keys are stored on the player, not items.
+- `/crates keys [player]` - show keys
+- `/crates takeKey <player> <crate> [amount]`
 - `/crates giveKey <player> <crate> [amount]` - crates: venom, rift, nova, solar, glacier
 - `/crates giveItem <player> <voucher|pickaxe|shovel|sellaxe> [crate]`
 - `/crates reload`

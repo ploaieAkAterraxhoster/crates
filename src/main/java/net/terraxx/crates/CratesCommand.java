@@ -32,6 +32,26 @@ public final class CratesCommand implements CommandExecutor, TabCompleter {
             return true;
         }
         String sub = a[0].toLowerCase(Locale.ROOT);
+        if (sub.equals("keys")) {
+            OfflinePlayer t;
+            if (a.length >= 2 && s.hasPermission("crates.admin")) {
+                t = Bukkit.getOfflinePlayer(a[1]);
+            } else if (s instanceof Player) {
+                t = (Player) s;
+            } else {
+                s.sendMessage("Usage: /crates keys <player>");
+                return true;
+            }
+            StringBuilder sb = new StringBuilder();
+            for (Crate c : pl.crates.values()) {
+                if (sb.length() > 0) {
+                    sb.append("&8, ");
+                }
+                sb.append(c.title).append("&7: &f").append(pl.keys.get(t.getUniqueId(), c));
+            }
+            s.sendMessage(CratesPlugin.color(pl.getConfig().getString("prefix", "") + "&7Keys: " + sb));
+            return true;
+        }
         if (!s.hasPermission("crates.admin")) {
             s.sendMessage(CratesPlugin.color("&cYou don't have permission."));
             return true;
@@ -72,6 +92,30 @@ public final class CratesCommand implements CommandExecutor, TabCompleter {
             s.sendMessage(CratesPlugin.color("&aGave " + amount + " " + c.name + " key(s) to " + a[1] + "."));
             return true;
         }
+        if (sub.equals("takekey")) {
+            // /crates takeKey <player> <crate> [amount]
+            if (a.length < 3) {
+                s.sendMessage(CratesPlugin.color("&cUsage: /crates takeKey <player> <crate> [amount]"));
+                return true;
+            }
+            OfflinePlayer t = Bukkit.getOfflinePlayer(a[1]);
+            Crate c = pl.crate(a[2]);
+            if (c == null) {
+                s.sendMessage(CratesPlugin.color("&cCrate not found."));
+                return true;
+            }
+            int amount = 1;
+            if (a.length >= 4) {
+                try {
+                    amount = Math.max(1, Integer.parseInt(a[3]));
+                } catch (NumberFormatException ex) {
+                    amount = 1;
+                }
+            }
+            pl.keys.remove(t.getUniqueId(), c, amount);
+            s.sendMessage(CratesPlugin.color("&aRemoved " + amount + " " + c.name + " key(s) from " + a[1] + "."));
+            return true;
+        }
         if (sub.equals("giveitem")) {
             // /crates giveItem <player> <voucher|pickaxe|shovel|sellaxe> [crate]
             if (a.length < 3) {
@@ -108,12 +152,12 @@ public final class CratesCommand implements CommandExecutor, TabCompleter {
             return out;
         }
         if (a.length == 1) {
-            out.addAll(Arrays.asList("giveKey", "giveItem", "reload"));
+            out.addAll(Arrays.asList("keys", "giveKey", "takeKey", "giveItem", "reload"));
         } else if (a.length == 2) {
             for (Player p : Bukkit.getOnlinePlayers()) {
                 out.add(p.getName());
             }
-        } else if (a.length == 3 && a[0].equalsIgnoreCase("giveKey")) {
+        } else if (a.length == 3 && (a[0].equalsIgnoreCase("giveKey") || a[0].equalsIgnoreCase("takeKey"))) {
             out.addAll(pl.crates.keySet());
         } else if (a.length == 3 && a[0].equalsIgnoreCase("giveItem")) {
             out.addAll(Arrays.asList("voucher", "pickaxe", "shovel", "sellaxe"));

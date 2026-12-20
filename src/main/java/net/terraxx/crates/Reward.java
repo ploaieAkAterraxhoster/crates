@@ -17,6 +17,7 @@ public final class Reward {
     public int weight = 1;
     public int amount = 1;
     public String special;
+    public String spawner;
     public String material;
     public String name;
     public final List<String> lore = new ArrayList<>();
@@ -28,6 +29,7 @@ public final class Reward {
         r.weight = num(m.get("weight"), 1);
         r.amount = num(m.get("amount"), 1);
         r.special = str(m.get("special"));
+        r.spawner = str(m.get("spawner"));
         r.material = str(m.get("material"));
         r.name = str(m.get("name"));
         Object l = m.get("lore");
@@ -59,6 +61,9 @@ public final class Reward {
     public ItemStack build(CratesPlugin pl, Crate crate) {
         if (special != null) {
             return pl.items.special(special, crate, amount);
+        }
+        if (spawner != null) {
+            return pl.items.spawner(spawner, amount);
         }
         Material mat = Material.matchMaterial(material == null ? "STONE" : material);
         if (mat == null) {

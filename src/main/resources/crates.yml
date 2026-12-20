@@ -5,7 +5,9 @@
 # Per crate:  name (plain), title (shown on the podium and in menus), accent (colour codes for item names),
 #             color (shulker box block for the podium), rewards (what the crate can give).
 # Per reward: slot (position in the 54-slot menu, 0-53), amount, material,
-#             name, lore, enchants, or special: voucher | pickaxe | shovel | sellaxe.
+#             name, lore, enchants, or special: voucher | pickaxe | shovel | sellaxe,
+#             or spawner: <mob> (a DonutCore spawner: chicken, pig, cow, zombie, skeleton, spider, cave_spider,
+#             slime, creeper, enderman, blaze, iron_golem).
 # The preview shows the layout from your screenshots; slot 49 is the Back button.
 
 crates:
@@ -21,8 +23,8 @@ crates:
       - {slot: 23, material: "DIAMOND_LEGGINGS", enchants: {protection: 4, unbreaking: 3, mending: 1, swift_sneak: 3}}
       - {slot: 24, material: "DIAMOND_BOOTS", enchants: {protection: 4, unbreaking: 3, mending: 1, feather_falling: 4, depth_strider: 3}}
       - {slot: 22, material: "EMERALD", amount: 1}
-      - {slot: 30, material: "OBSIDIAN", amount: 1}
-      - {slot: 32, material: "OBSIDIAN", amount: 1}
+      - {slot: 30, spawner: "zombie", amount: 1}
+      - {slot: 32, spawner: "skeleton", amount: 1}
 
   rift:
     name: "Rift"
@@ -63,15 +65,15 @@ crates:
     accent: "&6&l"
     color: ORANGE_SHULKER_BOX
     rewards:
-      - {slot: 12, material: "OBSIDIAN", amount: 64}
-      - {slot: 13, material: "OBSIDIAN", amount: 64}
-      - {slot: 14, material: "OBSIDIAN", amount: 64}
-      - {slot: 21, material: "OBSIDIAN", amount: 64}
-      - {slot: 22, material: "OBSIDIAN", amount: 64}
-      - {slot: 23, material: "OBSIDIAN", amount: 64}
-      - {slot: 30, material: "OBSIDIAN", amount: 32}
-      - {slot: 31, material: "OBSIDIAN", amount: 16}
-      - {slot: 32, material: "OBSIDIAN", amount: 32}
+      - {slot: 12, spawner: "zombie", amount: 64}
+      - {slot: 13, spawner: "skeleton", amount: 64}
+      - {slot: 14, spawner: "spider", amount: 64}
+      - {slot: 21, spawner: "cave_spider", amount: 64}
+      - {slot: 22, spawner: "creeper", amount: 64}
+      - {slot: 23, spawner: "slime", amount: 64}
+      - {slot: 30, spawner: "enderman", amount: 32}
+      - {slot: 31, spawner: "blaze", amount: 16}
+      - {slot: 32, spawner: "iron_golem", amount: 32}
 
   glacier:
     name: "Glacier"

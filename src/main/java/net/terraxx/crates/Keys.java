@@ -48,4 +48,10 @@ public final class Keys {
         save();
         return true;
     }
+
+    public void remove(UUID player, Crate crate, int amount) {
+        int left = get(player, crate) - Math.max(0, amount);
+        data.set("keys." + player + "." + crate.id, left <= 0 ? null : left);
+        save();
+    }
 }

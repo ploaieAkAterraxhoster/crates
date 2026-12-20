@@ -1,6 +1,6 @@
 # ---------- Crates ----------
-# Same style as the DonutCore messages (gray text, white highlights), with an aqua prefix.
-prefix: "&8[&bCrates&8] &r"
+# Same style as the DonutCore messages (gray text, white highlights).
+prefix: "&8&bCrates&8 ▷ &r"
 
 messages:
   key-received: "&7You received &f%amount%x %crate% &7%keys%."

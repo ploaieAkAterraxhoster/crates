@@ -8,10 +8,14 @@ import java.util.Map;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
+import org.bukkit.block.BlockState;
+import org.bukkit.block.CreatureSpawner;
 import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
+import org.bukkit.inventory.meta.BlockStateMeta;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
@@ -118,6 +122,41 @@ public final class Items {
             return false;
         }
         return item.getItemMeta().getPersistentDataContainer().has(voucherKey, PersistentDataType.STRING);
+    }
+
+    /** A DonutCore-compatible spawner item (SPAWNER block with a spawned type). */
+    public ItemStack spawner(String mob, int amount) {
+        ItemStack item = new ItemStack(Material.SPAWNER, Math.max(1, Math.min(amount, 64)));
+        ItemMeta meta = item.getItemMeta();
+        if (meta instanceof BlockStateMeta) {
+            BlockStateMeta bsm = (BlockStateMeta) meta;
+            BlockState st = bsm.getBlockState();
+            if (st instanceof CreatureSpawner) {
+                EntityType type = null;
+                try {
+                    type = EntityType.valueOf(mob.toUpperCase(Locale.ROOT));
+                } catch (IllegalArgumentException ex) {
+                    pl.getLogger().warning("Unknown spawner mob: " + mob);
+                }
+                if (type != null) {
+                    ((CreatureSpawner) st).setSpawnedType(type);
+                }
+                bsm.setBlockState(st);
+            }
+            StringBuilder nice = new StringBuilder();
+            for (String part : mob.toLowerCase(Locale.ROOT).split("_")) {
+                if (part.isEmpty()) {
+                    continue;
+                }
+                if (nice.length() > 0) {
+                    nice.append(' ');
+                }
+                nice.append(Character.toUpperCase(part.charAt(0))).append(part.substring(1));
+            }
+            bsm.displayName(CratesPlugin.color("&e" + nice + " Spawner"));
+            item.setItemMeta(bsm);
+        }
+        return item;
     }
 
     /** Returns true if everything fit in the inventory. */
