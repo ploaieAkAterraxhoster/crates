@@ -1,0 +1,84 @@
+# ---------- Crates ----------
+# TerraxSpawn reads this file (plugins/Crates/crates.yml) to build the crate podiums: it uses 'title' and 'color' of every crate.
+# After changing crates, run /spawnbuild structures so the podiums are rebuilt, and /crates reload for the plugin.
+#
+# Per crate:  name (plain), title (shown on the podium and in menus), accent (colour codes for item names),
+#             color (shulker box block for the podium), rewards (what the crate can give).
+# Per reward: slot (position in the 54-slot preview, 0-53), weight (higher = more common), amount, material,
+#             name, lore, enchants, or special: voucher | pickaxe | shovel | sellaxe.
+# The preview shows the layout from your screenshots; slot 49 is the Back button.
+
+crates:
+  venom:
+    name: "Venom"
+    title: "&a&lVenom Crate"
+    accent: "&a&l"
+    color: LIME_SHULKER_BOX
+    rewards:
+      - {slot: 13, material: "DIAMOND_SWORD", weight: 15, enchants: {sharpness: 5, unbreaking: 3, mending: 1, fire_aspect: 2, looting: 3, sweeping_edge: 3}}
+      - {slot: 20, material: "DIAMOND_HELMET", weight: 12, enchants: {protection: 4, unbreaking: 3, mending: 1, respiration: 3, aqua_affinity: 1}}
+      - {slot: 21, material: "DIAMOND_CHESTPLATE", weight: 12, enchants: {protection: 4, unbreaking: 3, mending: 1}}
+      - {slot: 23, material: "DIAMOND_LEGGINGS", weight: 12, enchants: {protection: 4, unbreaking: 3, mending: 1, swift_sneak: 3}}
+      - {slot: 24, material: "DIAMOND_BOOTS", weight: 12, enchants: {protection: 4, unbreaking: 3, mending: 1, feather_falling: 4, depth_strider: 3}}
+      - {slot: 22, material: "EMERALD", amount: 1, weight: 20}
+      - {slot: 30, material: "OBSIDIAN", amount: 1, weight: 10}
+      - {slot: 32, material: "OBSIDIAN", amount: 1, weight: 10}
+
+  rift:
+    name: "Rift"
+    title: "&5&lRift Crate"
+    accent: "&5&l"
+    color: PURPLE_SHULKER_BOX
+    rewards:
+      - {slot: 11, special: "voucher", weight: 5}
+      - {slot: 12, material: "NETHERITE_SHOVEL", weight: 10, enchants: {efficiency: 5, unbreaking: 3, mending: 1, fortune: 3}}
+      - {slot: 13, material: "NETHERITE_SWORD", weight: 8, enchants: {sharpness: 5, unbreaking: 3, mending: 1, fire_aspect: 2, looting: 3, sweeping_edge: 3}}
+      - {slot: 14, material: "TRIDENT", weight: 8, enchants: {loyalty: 3, impaling: 5, channeling: 1, unbreaking: 3, mending: 1}}
+      - {slot: 15, material: "EMERALD_BLOCK", amount: 1, weight: 15}
+      - {slot: 20, material: "NETHERITE_HELMET", weight: 6, enchants: {protection: 4, unbreaking: 3, mending: 1, respiration: 3, aqua_affinity: 1}}
+      - {slot: 21, material: "NETHERITE_CHESTPLATE", weight: 6, enchants: {protection: 4, unbreaking: 3, mending: 1}}
+      - {slot: 23, material: "NETHERITE_LEGGINGS", weight: 6, enchants: {protection: 4, unbreaking: 3, mending: 1, swift_sneak: 3}}
+      - {slot: 24, material: "NETHERITE_BOOTS", weight: 6, enchants: {protection: 4, unbreaking: 3, mending: 1, feather_falling: 4, depth_strider: 3}}
+      - {slot: 30, material: "NETHERITE_PICKAXE", weight: 8, enchants: {efficiency: 5, unbreaking: 3, mending: 1, fortune: 3}}
+      - {slot: 32, material: "NETHERITE_PICKAXE", weight: 8, enchants: {efficiency: 5, unbreaking: 3, mending: 1, silk_touch: 1}}
+
+  nova:
+    name: "Nova"
+    title: "&d&lNova Crate"
+    accent: "&d&l"
+    color: MAGENTA_SHULKER_BOX
+    rewards:
+      - {slot: 11, material: "NETHERITE_HELMET", weight: 8, enchants: {protection: 4, unbreaking: 3, mending: 1, respiration: 3, aqua_affinity: 1}}
+      - {slot: 12, material: "NETHERITE_CHESTPLATE", weight: 8, enchants: {protection: 4, unbreaking: 3, mending: 1}}
+      - {slot: 14, material: "NETHERITE_LEGGINGS", weight: 8, enchants: {protection: 4, unbreaking: 3, mending: 1, swift_sneak: 3}}
+      - {slot: 15, material: "NETHERITE_BOOTS", weight: 8, enchants: {protection: 4, unbreaking: 3, mending: 1, feather_falling: 4, depth_strider: 3}}
+      - {slot: 20, material: "TRIDENT", weight: 8, enchants: {loyalty: 3, impaling: 5, channeling: 1, unbreaking: 3, mending: 1}}
+      - {slot: 21, material: "NETHERITE_PICKAXE", weight: 10, enchants: {efficiency: 5, unbreaking: 3, mending: 1, fortune: 3}}
+      - {slot: 23, material: "NETHERITE_PICKAXE", weight: 10, enchants: {efficiency: 5, unbreaking: 3, mending: 1, silk_touch: 1}}
+      - {slot: 24, material: "NETHERITE_SWORD", weight: 10, enchants: {sharpness: 5, unbreaking: 3, mending: 1, fire_aspect: 2, looting: 3, sweeping_edge: 3}}
+
+  solar:
+    name: "Solar"
+    title: "&6&lSolar Crate"
+    accent: "&6&l"
+    color: ORANGE_SHULKER_BOX
+    rewards:
+      - {slot: 12, material: "OBSIDIAN", amount: 64, weight: 15}
+      - {slot: 13, material: "OBSIDIAN", amount: 64, weight: 15}
+      - {slot: 14, material: "OBSIDIAN", amount: 64, weight: 15}
+      - {slot: 21, material: "OBSIDIAN", amount: 64, weight: 15}
+      - {slot: 22, material: "OBSIDIAN", amount: 64, weight: 15}
+      - {slot: 23, material: "OBSIDIAN", amount: 64, weight: 15}
+      - {slot: 30, material: "OBSIDIAN", amount: 32, weight: 8}
+      - {slot: 31, material: "OBSIDIAN", amount: 16, weight: 5}
+      - {slot: 32, material: "OBSIDIAN", amount: 32, weight: 8}
+
+  glacier:
+    name: "Glacier"
+    title: "&b&lGlacier Crate"
+    accent: "&b&l"
+    color: LIGHT_BLUE_SHULKER_BOX
+    rewards:
+      - {slot: 21, special: "pickaxe", weight: 40}
+      - {slot: 22, special: "shovel", weight: 35}
+      - {slot: 23, special: "sellaxe", weight: 25}

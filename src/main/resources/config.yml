@@ -1,0 +1,29 @@
+# ---------- Crates ----------
+prefix: "&8[&6Crates&8] &r"
+
+messages:
+  no-key: "&cYou need a %crate% &cKey to open this crate. Use &f/crates &cto see how many you have."
+  opened: "&7You opened a %crate%&7 and got "
+  inventory-full: "&7Your inventory was full, the item was dropped at your feet."
+  voucher-redeemed: "&aYou redeemed a &dTerrax+ &a%days%-day rank voucher! It expires in &f%days% days&a."
+  voucher-extended: "&aYour &dTerrax+ &arank was extended by &f%days% days&a."
+  voucher-expired: "&cYour &dTerrax+ &c%days%-day rank voucher has expired."
+  sell-done: "&7Sold &f%amount% &7items for &a$%money%&7."
+  sell-nothing: "&cThere is nothing sellable in this chest."
+
+# Terrax+ 3-day rank voucher.
+# %player% is replaced. These run as the console. Check they match your rank command in DonutCore.
+# WARNING: the expire command removes the rank, so a player who bought a higher rank meanwhile loses it.
+voucher:
+  days: 3
+  give-commands:
+    - "rank set %player% terrax+"
+  expire-commands:
+    - "rank set %player% none"
+
+# SellAxe: breaking a chest / trapped chest / barrel sells everything inside (the chest stays).
+# Prices come from DonutCore's shop.yml ("sell" value of every item).
+sellaxe:
+  shop-file: "DonutCore/shop.yml"   # relative to the plugins folder
+  multiplier: 1.0
+  pay-command: "eco give %player% %amount%"

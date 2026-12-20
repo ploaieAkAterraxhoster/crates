@@ -1,0 +1,16 @@
+name: Crates
+version: 1.0.0
+main: net.terraxx.crates.CratesPlugin
+api-version: '1.21'
+author: Terraxx
+description: Crates with keys, reward previews, a Terrax+ 3-day rank voucher, 3x3 tools and the SellAxe.
+softdepend: [DonutCore]
+commands:
+  crates:
+    description: Open the crates menu
+    usage: /crates
+    aliases: [crate]
+permissions:
+  crates.admin:
+    description: Give keys and items, reload the plugin
+    default: op
