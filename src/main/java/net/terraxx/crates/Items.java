@@ -20,13 +20,11 @@ import net.kyori.adventure.text.Component;
 
 public final class Items {
     private final CratesPlugin pl;
-    public final NamespacedKey keyKey;
     public final NamespacedKey toolKey;
     public final NamespacedKey voucherKey;
 
     public Items(CratesPlugin pl) {
         this.pl = pl;
-        this.keyKey = new NamespacedKey(pl, "crate_key");
         this.toolKey = new NamespacedKey(pl, "crate_tool");
         this.voucherKey = new NamespacedKey(pl, "rank_voucher");
     }
@@ -120,53 +118,6 @@ public final class Items {
             return false;
         }
         return item.getItemMeta().getPersistentDataContainer().has(voucherKey, PersistentDataType.STRING);
-    }
-
-    public ItemStack key(Crate crate, int amount) {
-        ItemStack item = new ItemStack(Material.TRIPWIRE_HOOK, Math.max(1, amount));
-        ItemMeta meta = item.getItemMeta();
-        meta.displayName(CratesPlugin.color(crate.accent + crate.name + " Key"));
-        meta.lore(lines("&7Use it in &f/crates &7to open a", crate.title));
-        meta.setEnchantmentGlintOverride(true);
-        meta.getPersistentDataContainer().set(keyKey, PersistentDataType.STRING, crate.id);
-        item.setItemMeta(meta);
-        return item;
-    }
-
-    private boolean isKeyFor(ItemStack item, Crate crate) {
-        if (item == null || !item.hasItemMeta()) {
-            return false;
-        }
-        String id = item.getItemMeta().getPersistentDataContainer().get(keyKey, PersistentDataType.STRING);
-        return id != null && id.equals(crate.id);
-    }
-
-    public int countKeys(Player p, Crate crate) {
-        int n = 0;
-        PlayerInventory inv = p.getInventory();
-        for (int i = 0; i < inv.getSize(); i++) {
-            ItemStack it = inv.getItem(i);
-            if (isKeyFor(it, crate)) {
-                n += it.getAmount();
-            }
-        }
-        return n;
-    }
-
-    public boolean takeKey(Player p, Crate crate) {
-        PlayerInventory inv = p.getInventory();
-        for (int i = 0; i < inv.getSize(); i++) {
-            ItemStack it = inv.getItem(i);
-            if (isKeyFor(it, crate)) {
-                if (it.getAmount() > 1) {
-                    it.setAmount(it.getAmount() - 1);
-                } else {
-                    inv.setItem(i, null);
-                }
-                return true;
-            }
-        }
-        return false;
     }
 
     /** Returns true if everything fit in the inventory. */

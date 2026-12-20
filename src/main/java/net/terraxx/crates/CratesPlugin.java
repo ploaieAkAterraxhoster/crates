@@ -21,6 +21,7 @@ public final class CratesPlugin extends JavaPlugin {
     public Items items;
     public Prices prices;
     public Vouchers vouchers;
+    public Keys keys;
     public MenuListener menus;
 
     public static Component color(String s) {
@@ -36,11 +37,13 @@ public final class CratesPlugin extends JavaPlugin {
         items = new Items(this);
         prices = new Prices(this);
         vouchers = new Vouchers(this);
+        keys = new Keys(this);
         menus = new MenuListener(this);
 
         loadCrates();
         prices.load();
         vouchers.load();
+        keys.load();
 
         getServer().getPluginManager().registerEvents(menus, this);
         getServer().getPluginManager().registerEvents(new ToolListener(this), this);

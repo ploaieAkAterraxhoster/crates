@@ -9,6 +9,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -46,9 +47,9 @@ public final class CratesCommand implements CommandExecutor, TabCompleter {
                 s.sendMessage(CratesPlugin.color("&cUsage: /crates giveKey <player> <crate> [amount]"));
                 return true;
             }
-            Player t = Bukkit.getPlayerExact(a[1]);
+            OfflinePlayer t = Bukkit.getOfflinePlayer(a[1]);
             Crate c = pl.crate(a[2]);
-            if (t == null || c == null) {
+            if (c == null || (!t.isOnline() && !t.hasPlayedBefore())) {
                 s.sendMessage(CratesPlugin.color("&cPlayer or crate not found."));
                 return true;
             }
@@ -60,10 +61,15 @@ public final class CratesCommand implements CommandExecutor, TabCompleter {
                     amount = 1;
                 }
             }
-            pl.items.give(t, pl.items.key(c, amount));
-            t.sendMessage(CratesPlugin.color(pl.getConfig().getString("prefix", "")
-                    + "&7You received &f" + amount + "x " + c.title + " &7Key."));
-            s.sendMessage(CratesPlugin.color("&aGave " + amount + " " + c.name + " key(s) to " + t.getName() + "."));
+            pl.keys.add(t.getUniqueId(), c, amount);
+            Player online = t.getPlayer();
+            if (online != null) {
+                online.sendMessage(CratesPlugin.color(pl.msg("key-received")
+                        .replace("%amount%", String.valueOf(amount))
+                        .replace("%crate%", c.title)
+                        .replace("%keys%", amount == 1 ? "Key" : "Keys")));
+            }
+            s.sendMessage(CratesPlugin.color("&aGave " + amount + " " + c.name + " key(s) to " + a[1] + "."));
             return true;
         }
         if (sub.equals("giveitem")) {
